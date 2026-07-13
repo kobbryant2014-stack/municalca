@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+storage/logs/*.log
+cache/cpanel_deploy_build/
+cache/*.zip
+*.log
+vendor/
+node_modules/
+public/build/
+public/hot
+laravel_app/vendor/
+laravel_app/node_modules/
+laravel_app/public/build/
+laravel_app/public/hot
+laravel_app/storage/logs/*.log

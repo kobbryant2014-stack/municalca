@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1122 1346" role="img" aria-label="Mapa de Calca con red geometrica">
+    <defs>
+        <style>
+            .line{fill:none;stroke:#b2b7bc;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.35}
+            .dot{fill:#9fa5aa}
+        </style>
+    </defs>
+    <rect width="1122" height="1346" fill="none"/>
+    <g opacity=".72">
+        <path class="line" d="M198 85 L247 87 L300 76 L368 73 L446 97 L486 128 L522 149 L570 143 L617 205 L665 244 L704 178 L746 126 L784 73 L821 80 L858 80 L870 119 L868 164 L852 204 L824 257 L771 286 L822 320 L858 346 L862 386 L871 438 L870 502 L816 502 L776 548 L721 575 L704 622 L678 668 L699 731 L697 790 L733 836 L790 866 L841 905 L876 940 L914 999 L960 1038 L1000 1090 L1048 1135 L1021 1163 L1038 1207 L1060 1243 L1014 1260 L957 1273 L916 1236 L870 1213 L815 1214 L754 1188 L783 1151 L765 1105 L728 1050 L708 1005 L660 953 L617 902 L570 886 L532 846 L506 805 L497 769 L482 734 L480 692 L456 635 L421 591 L407 544 L374 501 L382 438 L364 383 L363 311 L316 309 L267 323 L228 310 L198 325 L151 345 L126 315 L91 303 L126 250 L156 214 L188 119 L198 85"/>
+
+        <path class="line" d="M198 85 L188 119 L247 87 L246 130 L300 76 L336 128 L368 73 L446 97"/>
+        <path class="line" d="M188 119 L246 130 L276 166 L336 128 L450 151 L486 128 L522 149"/>
+        <path class="line" d="M156 214 L205 226 L246 130 L263 226 L276 166 L355 228 L336 128"/>
+        <path class="line" d="M126 250 L174 282 L205 226 L228 310 L263 226 L267 323 L316 309"/>
+        <path class="line" d="M91 303 L126 315 L151 345 L198 325 L228 310 L174 282 L126 250"/>
+        <path class="line" d="M198 325 L267 323 L316 309 L363 311 L364 383 L382 438 L374 501"/>
+
+        <path class="line" d="M336 128 L355 228 L424 232 L450 151 L490 223 L522 149 L580 218 L570 143"/>
+        <path class="line" d="M263 226 L316 309 L355 228 L424 232 L424 307 L363 311 L316 309"/>
+        <path class="line" d="M424 232 L490 223 L500 331 L424 307 L363 311 L424 384"/>
+        <path class="line" d="M490 223 L580 218 L568 327 L500 331 L424 307"/>
+        <path class="line" d="M580 218 L617 205 L665 244 L625 285 L568 327 L636 334"/>
+        <path class="line" d="M625 285 L665 244 L704 275 L746 247 L704 178 L746 126"/>
+        <path class="line" d="M704 178 L784 73 L801 103 L821 80 L858 80 L870 119"/>
+        <path class="line" d="M746 126 L801 103 L820 138 L868 164 L805 184 L852 204"/>
+        <path class="line" d="M704 275 L742 247 L805 184 L824 257 L771 286 L709 332"/>
+        <path class="line" d="M771 286 L822 320 L858 346 L822 384 L760 383 L709 332"/>
+
+        <path class="line" d="M363 311 L424 307 L424 384 L364 383 L382 438 L452 457 L424 384"/>
+        <path class="line" d="M424 307 L500 331 L503 384 L424 384 L452 457 L535 455 L503 384"/>
+        <path class="line" d="M500 331 L568 327 L571 394 L503 384 L535 455 L602 456 L571 394"/>
+        <path class="line" d="M568 327 L636 334 L632 405 L571 394 L602 456 L673 454 L632 405"/>
+        <path class="line" d="M636 334 L709 332 L705 391 L632 405 L673 454 L760 459 L705 391"/>
+        <path class="line" d="M709 332 L760 383 L822 384 L871 438 L760 459 L705 391"/>
+        <path class="line" d="M822 384 L862 386 L871 438 L870 502 L816 502 L760 459"/>
+
+        <path class="line" d="M382 438 L374 501 L407 544 L455 527 L452 457 L382 438"/>
+        <path class="line" d="M452 457 L455 527 L535 455 L545 532 L602 456 L620 544 L673 454 L712 539"/>
+        <path class="line" d="M760 459 L816 502 L776 548 L712 539 L673 454"/>
+        <path class="line" d="M455 527 L407 544 L421 591 L456 635 L540 606 L545 532"/>
+        <path class="line" d="M545 532 L540 606 L620 544 L618 601 L712 539 L690 598 L721 575"/>
+        <path class="line" d="M620 544 L618 601 L617 648 L690 598 L678 668 L704 622"/>
+        <path class="line" d="M712 539 L721 575 L704 622 L678 668 L690 598"/>
+        <path class="line" d="M421 591 L456 635 L480 692 L540 692 L540 606 L456 635"/>
+        <path class="line" d="M540 606 L617 648 L540 692 L558 748 L620 753 L617 648"/>
+        <path class="line" d="M617 648 L678 668 L664 695 L699 731 L652 813 L620 753"/>
+        <path class="line" d="M678 668 L699 731 L697 790 L733 836 L652 813 L664 695"/>
+        <path class="line" d="M480 692 L482 734 L497 769 L506 805 L558 748 L540 692"/>
+        <path class="line" d="M497 769 L532 846 L587 849 L558 748 L620 753 L652 813"/>
+
+        <path class="line" d="M506 805 L532 846 L570 886 L587 849 L617 902 L653 860 L652 813"/>
+        <path class="line" d="M652 813 L653 860 L709 884 L733 836 L790 866 L841 905"/>
+        <path class="line" d="M570 886 L617 902 L660 953 L653 860 L709 884 L708 1005"/>
+        <path class="line" d="M709 884 L765 945 L841 905 L876 940 L914 999 L854 1012 L765 945"/>
+        <path class="line" d="M660 953 L708 1005 L728 1050 L785 1016 L765 945 L708 1005"/>
+        <path class="line" d="M785 1016 L854 1012 L914 999 L960 1038 L913 1089 L839 1088"/>
+        <path class="line" d="M728 1050 L765 1105 L783 1151 L754 1188 L815 1214 L839 1088 L785 1016"/>
+        <path class="line" d="M765 1105 L839 1088 L913 1089 L1000 1090 L1048 1135 L1021 1163"/>
+        <path class="line" d="M839 1088 L815 1214 L870 1213 L913 1089 L916 1236 L957 1273"/>
+        <path class="line" d="M913 1089 L1021 1163 L1038 1207 L1014 1260 L957 1273 L916 1236"/>
+        <path class="line" d="M1021 1163 L1048 1135 L1038 1207 L1060 1243 L1014 1260"/>
+        <path class="line" d="M815 1214 L754 1188 L870 1213 L916 1236"/>
+
+        <path class="line" d="M316 309 L424 384 L535 455 L545 532"/>
+        <path class="line" d="M355 228 L424 307 L503 384 L602 456"/>
+        <path class="line" d="M500 331 L632 405 L760 459 L870 502"/>
+        <path class="line" d="M568 327 L705 391 L816 502"/>
+        <path class="line" d="M407 544 L540 606 L617 648 L699 731"/>
+        <path class="line" d="M455 527 L540 692 L652 813"/>
+        <path class="line" d="M587 849 L660 953 L785 1016"/>
+        <path class="line" d="M709 884 L728 1050 L839 1088"/>
+    </g>
+
+    <g opacity=".86">
+        <circle class="dot" cx="198" cy="85" r="3.6"/>
+        <circle class="dot" cx="247" cy="87" r="3.5"/>
+        <circle class="dot" cx="300" cy="76" r="3.7"/>
+        <circle class="dot" cx="368" cy="73" r="3.7"/>
+        <circle class="dot" cx="446" cy="97" r="3.6"/>
+        <circle class="dot" cx="486" cy="128" r="3.5"/>
+        <circle class="dot" cx="522" cy="149" r="3.5"/>
+        <circle class="dot" cx="570" cy="143" r="3.6"/>
+        <circle class="dot" cx="617" cy="205" r="3.5"/>
+        <circle class="dot" cx="665" cy="244" r="3.6"/>
+        <circle class="dot" cx="704" cy="178" r="3.5"/>
+        <circle class="dot" cx="746" cy="126" r="3.5"/>
+        <circle class="dot" cx="784" cy="73" r="3.7"/>
+        <circle class="dot" cx="821" cy="80" r="3.6"/>
+        <circle class="dot" cx="858" cy="80" r="3.6"/>
+        <circle class="dot" cx="870" cy="119" r="3.6"/>
+        <circle class="dot" cx="868" cy="164" r="3.5"/>
+        <circle class="dot" cx="852" cy="204" r="3.5"/>
+        <circle class="dot" cx="824" cy="257" r="3.6"/>
+        <circle class="dot" cx="771" cy="286" r="3.6"/>
+        <circle class="dot" cx="822" cy="320" r="3.6"/>
+        <circle class="dot" cx="858" cy="346" r="3.5"/>
+        <circle class="dot" cx="862" cy="386" r="3.5"/>
+        <circle class="dot" cx="871" cy="438" r="3.6"/>
+        <circle class="dot" cx="870" cy="502" r="3.6"/>
+        <circle class="dot" cx="816" cy="502" r="3.5"/>
+        <circle class="dot" cx="776" cy="548" r="3.5"/>
+        <circle class="dot" cx="721" cy="575" r="3.6"/>
+        <circle class="dot" cx="704" cy="622" r="3.5"/>
+        <circle class="dot" cx="678" cy="668" r="3.6"/>
+        <circle class="dot" cx="699" cy="731" r="3.6"/>
+        <circle class="dot" cx="697" cy="790" r="3.5"/>
+        <circle class="dot" cx="733" cy="836" r="3.5"/>
+        <circle class="dot" cx="790" cy="866" r="3.5"/>
+        <circle class="dot" cx="841" cy="905" r="3.6"/>
+        <circle class="dot" cx="876" cy="940" r="3.5"/>
+        <circle class="dot" cx="914" cy="999" r="3.6"/>
+        <circle class="dot" cx="960" cy="1038" r="3.5"/>
+        <circle class="dot" cx="1000" cy="1090" r="3.6"/>
+        <circle class="dot" cx="1048" cy="1135" r="3.5"/>
+        <circle class="dot" cx="1021" cy="1163" r="3.5"/>
+        <circle class="dot" cx="1038" cy="1207" r="3.6"/>
+        <circle class="dot" cx="1060" cy="1243" r="3.5"/>
+        <circle class="dot" cx="1014" cy="1260" r="3.5"/>
+        <circle class="dot" cx="957" cy="1273" r="3.6"/>
+        <circle class="dot" cx="916" cy="1236" r="3.5"/>
+        <circle class="dot" cx="870" cy="1213" r="3.6"/>
+        <circle class="dot" cx="815" cy="1214" r="3.5"/>
+        <circle class="dot" cx="754" cy="1188" r="3.5"/>
+        <circle class="dot" cx="783" cy="1151" r="3.5"/>
+        <circle class="dot" cx="765" cy="1105" r="3.6"/>
+        <circle class="dot" cx="728" cy="1050" r="3.6"/>
+        <circle class="dot" cx="708" cy="1005" r="3.5"/>
+        <circle class="dot" cx="660" cy="953" r="3.6"/>
+        <circle class="dot" cx="617" cy="902" r="3.5"/>
+        <circle class="dot" cx="570" cy="886" r="3.6"/>
+        <circle class="dot" cx="532" cy="846" r="3.6"/>
+        <circle class="dot" cx="506" cy="805" r="3.5"/>
+        <circle class="dot" cx="497" cy="769" r="3.5"/>
+        <circle class="dot" cx="482" cy="734" r="3.5"/>
+        <circle class="dot" cx="480" cy="692" r="3.6"/>
+        <circle class="dot" cx="456" cy="635" r="3.6"/>
+        <circle class="dot" cx="421" cy="591" r="3.6"/>
+        <circle class="dot" cx="407" cy="544" r="3.5"/>
+        <circle class="dot" cx="374" cy="501" r="3.6"/>
+        <circle class="dot" cx="382" cy="438" r="3.6"/>
+        <circle class="dot" cx="364" cy="383" r="3.5"/>
+        <circle class="dot" cx="363" cy="311" r="3.5"/>
+        <circle class="dot" cx="316" cy="309" r="3.5"/>
+        <circle class="dot" cx="267" cy="323" r="3.6"/>
+        <circle class="dot" cx="228" cy="310" r="3.5"/>
+        <circle class="dot" cx="198" cy="325" r="3.5"/>
+        <circle class="dot" cx="151" cy="345" r="3.5"/>
+        <circle class="dot" cx="126" cy="315" r="3.5"/>
+        <circle class="dot" cx="91" cy="303" r="3.6"/>
+        <circle class="dot" cx="126" cy="250" r="3.5"/>
+        <circle class="dot" cx="156" cy="214" r="3.5"/>
+        <circle class="dot" cx="188" cy="119" r="3.6"/>
+        <circle class="dot" cx="246" cy="130" r="3.4"/>
+        <circle class="dot" cx="276" cy="166" r="3.4"/>
+        <circle class="dot" cx="336" cy="128" r="3.4"/>
+        <circle class="dot" cx="450" cy="151" r="3.4"/>
+        <circle class="dot" cx="205" cy="226" r="3.4"/>
+        <circle class="dot" cx="263" cy="226" r="3.4"/>
+        <circle class="dot" cx="355" cy="228" r="3.4"/>
+        <circle class="dot" cx="424" cy="232" r="3.4"/>
+        <circle class="dot" cx="490" cy="223" r="3.4"/>
+        <circle class="dot" cx="580" cy="218" r="3.4"/>
+        <circle class="dot" cx="625" cy="285" r="3.4"/>
+        <circle class="dot" cx="704" cy="275" r="3.4"/>
+        <circle class="dot" cx="742" cy="247" r="3.4"/>
+        <circle class="dot" cx="805" cy="184" r="3.4"/>
+        <circle class="dot" cx="801" cy="103" r="3.4"/>
+        <circle class="dot" cx="820" cy="138" r="3.4"/>
+        <circle class="dot" cx="174" cy="282" r="3.4"/>
+        <circle class="dot" cx="424" cy="307" r="3.4"/>
+        <circle class="dot" cx="500" cy="331" r="3.4"/>
+        <circle class="dot" cx="568" cy="327" r="3.4"/>
+        <circle class="dot" cx="636" cy="334" r="3.4"/>
+        <circle class="dot" cx="709" cy="332" r="3.4"/>
+        <circle class="dot" cx="424" cy="384" r="3.4"/>
+        <circle class="dot" cx="503" cy="384" r="3.4"/>
+        <circle class="dot" cx="571" cy="394" r="3.4"/>
+        <circle class="dot" cx="632" cy="405" r="3.4"/>
+        <circle class="dot" cx="705" cy="391" r="3.4"/>
+        <circle class="dot" cx="760" cy="383" r="3.4"/>
+        <circle class="dot" cx="452" cy="457" r="3.4"/>
+        <circle class="dot" cx="535" cy="455" r="3.4"/>
+        <circle class="dot" cx="602" cy="456" r="3.4"/>
+        <circle class="dot" cx="673" cy="454" r="3.4"/>
+        <circle class="dot" cx="760" cy="459" r="3.4"/>
+        <circle class="dot" cx="455" cy="527" r="3.4"/>
+        <circle class="dot" cx="545" cy="532" r="3.4"/>
+        <circle class="dot" cx="620" cy="544" r="3.4"/>
+        <circle class="dot" cx="712" cy="539" r="3.4"/>
+        <circle class="dot" cx="540" cy="606" r="3.4"/>
+        <circle class="dot" cx="618" cy="601" r="3.4"/>
+        <circle class="dot" cx="690" cy="598" r="3.4"/>
+        <circle class="dot" cx="617" cy="648" r="3.4"/>
+        <circle class="dot" cx="540" cy="692" r="3.4"/>
+        <circle class="dot" cx="664" cy="695" r="3.4"/>
+        <circle class="dot" cx="558" cy="748" r="3.4"/>
+        <circle class="dot" cx="620" cy="753" r="3.4"/>
+        <circle class="dot" cx="652" cy="813" r="3.4"/>
+        <circle class="dot" cx="587" cy="849" r="3.4"/>
+        <circle class="dot" cx="653" cy="860" r="3.4"/>
+        <circle class="dot" cx="709" cy="884" r="3.4"/>
+        <circle class="dot" cx="765" cy="945" r="3.4"/>
+        <circle class="dot" cx="785" cy="1016" r="3.4"/>
+        <circle class="dot" cx="854" cy="1012" r="3.4"/>
+        <circle class="dot" cx="839" cy="1088" r="3.4"/>
+        <circle class="dot" cx="913" cy="1089" r="3.4"/>
+    </g>
+</svg>

@@ -1,0 +1,26 @@
+{
+    "breakpoints": [375, 768, 1280],
+    "out": "resources/js/bones",
+    "wait": 900,
+    "skeletons": {
+        "chatbot-messages": {
+            "route": "/",
+            "wait": 1000
+        },
+        "content-card-media": {
+            "route": "/",
+            "wait": 1000
+        }
+    },
+    "vanillaRuntime": {
+        "color": "#dce9f1",
+        "darkColor": "#243847",
+        "animate": "shimmer",
+        "shimmerColor": "#f4fbff",
+        "darkShimmerColor": "#35566a",
+        "speed": "2s",
+        "shimmerAngle": 110,
+        "stagger": 50,
+        "transition": 250
+    }
+}

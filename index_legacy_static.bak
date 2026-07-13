@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Municipalidad Provincial de Calca</title>
+    <meta name="description" content="Municipalidad Provincial de Calca. Información sobre servicios públicos, trámites, convocatorias, noticias, turismo y desarrollo local.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/calca-clone.css">
+    <script src="js/facebook-posts.js" defer></script>
+</head>
+<body class="calca-page">
+    <div class="top-strip">
+        <div class="page-shell top-strip__inner">
+            <div class="contact-line">
+                <span class="contact-line__pin" aria-hidden="true"></span>
+                <span>Plaza de Armas S/N - Calca - Cusco - Perú</span>
+            </div>
+            <div class="top-strip__links">
+                <a class="gob-link" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">Gob.pe</a>
+                <a href="tel:944044961">Central: 944044961</a>
+                <a href="https://www.gob.pe/municalca" target="_blank" rel="noopener">Portal oficial</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="page-shell site-header__inner">
+            <a class="brand" href="index.html" aria-label="Municipalidad Provincial de Calca">
+                <img class="brand-logo" src="assets/brand/escudo-calca.png" alt="Escudo de la Municipalidad Provincial de Calca">
+                <span class="brand-text">
+                    <span class="brand-title">Municipalidad Provincial</span>
+                    <span class="brand-subtitle">de Calca</span>
+                </span>
+            </a>
+
+            <input id="nav-toggle" class="nav-toggle" type="checkbox" aria-hidden="true">
+            <label class="menu-toggle" for="nav-toggle" aria-label="Abrir navegación">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="site-nav" aria-label="Navegación principal">
+                <a href="#institucion">Institución</a>
+                <a href="#servicios">Trámites</a>
+                <a href="#noticias">Publicaciones</a>
+                <a href="#turismo">Turismo</a>
+                <a href="#enlaces">Transparencia</a>
+                <a href="https://www.gob.pe/municalca" target="_blank" rel="noopener">Consultas</a>
+                <a class="nav-action" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">Acceso</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="calca-hero" aria-labelledby="hero-title">
+            <div class="hero-slide hero-slide--one" aria-hidden="true"></div>
+            <div class="hero-slide hero-slide--two" aria-hidden="true"></div>
+            <div class="hero-slide hero-slide--three" aria-hidden="true"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="page-shell hero-content">
+                <p class="hero-kicker">Gobierno al servicio del pueblo</p>
+                <h1 id="hero-title">Bienvenidos<br>a Calca</h1>
+                <p class="hero-copy">Brindar servicios públicos oportunos orientados al cierre de brechas con calidad y equidad.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#servicios">Servicios en línea</a>
+                    <a class="btn btn-ghost" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">Portal oficial</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-links" aria-label="Accesos rápidos">
+            <div class="page-shell platform-heading">
+                <p>Primera Plataforma</p>
+                <h2>Atención para el ciudadano</h2>
+            </div>
+            <div class="page-shell quick-grid">
+                <a class="quick-card" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">
+                    <span class="quick-card__image"><span class="brand-mark" aria-hidden="true">MP</span></span>
+                    <strong>Mesa Partes Virtual</strong>
+                    <small>Acceso 24/7, trazabilidad y digitalización de archivos</small>
+                </a>
+                <a class="quick-card" href="https://www.transparencia.gob.pe/enlaces/pte_transparencia_enlaces.aspx?id_entidad=11807" target="_blank" rel="noopener">
+                    <span class="quick-card__image"><span class="brand-mark" aria-hidden="true">IG</span></span>
+                    <strong>Instrumentos de Gestión</strong>
+                    <small>Procesos, decisiones y eficiencia organizacional</small>
+                </a>
+                <a class="quick-card" href="https://sites.google.com/view/transitompc/inicio" target="_blank" rel="noopener">
+                    <span class="quick-card__image"><span class="brand-mark" aria-hidden="true">LC</span></span>
+                    <strong>Licencia de Conducir</strong>
+                    <small>Trámite autorizado por el MTC para clase B</small>
+                </a>
+                <a class="quick-card quick-card--dark" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">
+                    <span class="quick-card__image"><span class="brand-mark" aria-hidden="true">G</span></span>
+                    <strong>Portal Gob.pe</strong>
+                    <small>Información pública</small>
+                </a>
+            </div>
+        </section>
+
+        <section id="institucion" class="citizen-portal">
+            <div class="page-shell portal-grid">
+                <div class="portal-copy">
+                    <p class="section-kicker">Atención ciudadana</p>
+                    <h2>Canales de<br>Atención</h2>
+                    <p>La Municipalidad Provincial de Calca brinda servicios públicos oportunos y canales directos para emergencias, transparencia y orientación ciudadana.</p>
+                    <a class="btn btn-light" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">Acceder al portal</a>
+                </div>
+                <div class="portal-benefits" aria-label="Beneficios del portal ciudadano">
+                    <div>
+                        <h3>Sede Central</h3>
+                        <p>Plaza de Armas S/N - Calca - Calca - Cusco - Perú.</p>
+                    </div>
+                    <div>
+                        <h3>Central Telefónica</h3>
+                        <p>944044961</p>
+                    </div>
+                    <div>
+                        <h3>Serenazgo</h3>
+                        <p>938157544 / 932091134</p>
+                    </div>
+                    <div>
+                        <h3>Emergencias</h3>
+                        <p>Comisaría: 084202223 / Bomberos: 084202312 / MINSA: 982308478</p>
+                    </div>
+                </div>
+                <div class="portal-device">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Calca_Peru-_avenue_Calca_leading_north_into_the_mountains.jpg/800px-Calca_Peru-_avenue_Calca_leading_north_into_the_mountains.jpg" alt="Paisaje urbano de Calca">
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="services-section">
+            <div class="page-shell services-layout">
+                <div class="section-heading section-heading--blue">
+                    <p class="section-kicker">Atención municipal</p>
+                    <h2>Trámites y Servicios</h2>
+                </div>
+                <div class="service-list">
+                    <a href="https://facilita.gob.pe/t/13578" target="_blank" rel="noopener">Mesa de Partes Virtual</a>
+                    <a href="https://www.transparencia.gob.pe/enlaces/pte_transparencia_enlaces.aspx?id_entidad=11807" target="_blank" rel="noopener">Consultar información de transparencia</a>
+                    <a href="https://www.gob.pe/institucion/municalca/pages/24070-solicitar-tarjeta-unica-de-circulacion-para-prestar-servicio-de-transporte-terrestre-publico-de-personas-en-calca" target="_blank" rel="noopener">Tarjeta Única de Circulación</a>
+                    <a href="https://www.gob.pe/institucion/municalca/pages/23886-solicitar-duplicado-de-declaracion-jurada-de-hoja-resumen-predio-urbano-o-predio-rustico-en-calca" target="_blank" rel="noopener">Duplicado de declaración jurada</a>
+                    <a href="https://sites.google.com/view/transitompc/inicio" target="_blank" rel="noopener">Licencias de conducir clase B</a>
+                    <a href="https://denuncias.servicios.gob.pe/?gobpe_id=1699" target="_blank" rel="noopener">Denunciar actos de corrupción</a>
+                </div>
+                <div class="service-list">
+                    <a href="https://www.gob.pe/institucion/municalca/tramites-y-servicios" target="_blank" rel="noopener">Todos los trámites y servicios</a>
+                    <a href="https://www.gob.pe/institucion/municalca/informes-publicaciones" target="_blank" rel="noopener">Informes y publicaciones</a>
+                    <a href="https://www.gob.pe/institucion/municalca/normas-legales" target="_blank" rel="noopener">Normas y documentos legales</a>
+                    <a href="https://www.gob.pe/institucion/municalca/institucional" target="_blank" rel="noopener">Información institucional</a>
+                    <a href="https://www.gob.pe/institucion/municalca/contacto-y-numeros-de-emergencias" target="_blank" rel="noopener">Contacto y emergencias</a>
+                    <a href="https://www.gob.pe/municalca" target="_blank" rel="noopener">Consultas públicas</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-section">
+            <div class="page-shell featured-layout">
+                <div class="featured-copy">
+                    <p class="section-kicker">Última publicación de la página</p>
+                    <h2>I Audiencia Pública 2026</h2>
+                    <p>Rendición de cuentas de la Municipalidad Provincial de Calca correspondiente al periodo 2026, publicada en el portal institucional.</p>
+                    <a class="btn btn-primary" href="https://www.gob.pe/institucion/municalca/informes-publicaciones" target="_blank" rel="noopener">Descubre más</a>
+                </div>
+                <a class="featured-image" href="https://www.gob.pe/institucion/municalca/informes-publicaciones" target="_blank" rel="noopener">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Calca_Peru-_avenue_Calca_leading_north_into_the_mountains.jpg/1000px-Calca_Peru-_avenue_Calca_leading_north_into_the_mountains.jpg" alt="Calca">
+                </a>
+            </div>
+        </section>
+
+        <section id="noticias" class="news-section">
+            <div class="page-shell">
+                <div class="section-heading">
+                    <p class="section-kicker">Facebook Calca</p>
+                    <h2>Últimas 3 publicaciones</h2>
+                </div>
+                <div class="news-grid" data-facebook-posts aria-live="polite">
+                    <article class="news-card">
+                        <a class="news-card__image" href="https://www.facebook.com/profile.php?id=100078959760472" target="_blank" rel="noopener">
+                            <img src="assets/facebook/post-audiencia-publica.jpg" alt="Audiencia pública de rendición de cuentas 2026">
+                            <span>28 Jun</span>
+                        </a>
+                        <div class="news-card__body">
+                            <p class="news-card__meta">28 de junio de 2026 · Facebook</p>
+                            <h3><a href="https://www.facebook.com/profile.php?id=100078959760472" target="_blank" rel="noopener">Audiencia pública de rendición de cuentas 2026</a></h3>
+                            <p>La Municipalidad Provincial de Calca informó sobre la audiencia pública de rendición de cuentas 2026, resaltando transparencia y compromiso con la provincia.</p>
+                            <p class="news-card__stats">28 reacciones · 1 comentario · 9 compartidos</p>
+                            <a class="read-more" href="https://www.facebook.com/profile.php?id=100078959760472" target="_blank" rel="noopener">Ver publicación</a>
+                        </div>
+                    </article>
+                    <article class="news-card">
+                        <a class="news-card__image" href="https://www.facebook.com/profile.php?id=100078959760472" target="_blank" rel="noopener">
+                            <img src="assets/facebook/post-basquet-calca.jpg" alt="Entrega de indumentaria deportiva a la liga distrital de básquet de Calca">
+                            <span>27 Jun</span>
+                        </a>
+                        <div class="news-card__body">
+                            <p class="news-card__meta">27 de junio de 2026 · Facebook</p>
+                            <h3><a href="https://www.facebook.com/profile.php?id=100078959760472" target="_blank" rel="noopener">Entrega de indumentaria deportiva a la liga distrital de básquet</a></h3>
+                            <p>La comuna provincial entregó nueva indumentaria deportiva a integrantes del equipo masculino de la Liga Distrital de Básquet de Calca.</p>
+                            <p class="news-card__stats">56 reacciones · 1 comentario · 12 compartidos</p>
+                            <a class="read-more" href="https://www.facebook.com/profile.php?id=100078959760472" target="_blank" rel="noopener">Ver publicación</a>
+                        </div>
+                    </article>
+                    <article class="news-card">
+                        <a class="news-card__image" href="https://www.facebook.com/profile.php?id=100078959760472" target="_blank" rel="noopener">
+                            <img src="assets/facebook/post-procompite-calca.jpg" alt="Transferencia definitiva de bienes y capacidades productivas en Calca">
+                            <span>27 Jun</span>
+                        </a>
+                        <div class="news-card__body">
+                            <p class="news-card__meta">27 de junio de 2026 · Facebook</p>
+                            <h3><a href="https://www.facebook.com/profile.php?id=100078959760472" target="_blank" rel="noopener">Transferencia definitiva de bienes y capacidades productivas</a></h3>
+                            <p>Se formalizó la transferencia definitiva de bienes y capacidades productivas a siete organizaciones de productores de la provincia de Calca.</p>
+                            <p class="news-card__stats">15 reacciones · 0 comentarios · 6 compartidos</p>
+                            <a class="read-more" href="https://www.facebook.com/profile.php?id=100078959760472" target="_blank" rel="noopener">Ver publicación</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="slogan-section">
+            <div class="page-shell slogan-layout">
+                <div>
+                    <p class="section-kicker">Convocatorias y servicios</p>
+                    <h2>Gobierno al servicio del pueblo</h2>
+                    <p>Consulta procesos CAS, normas legales, trámites municipales y enlaces de atención ciudadana.</p>
+                </div>
+                <div class="slogan-links">
+                    <a href="https://www.gob.pe/institucion/municalca/informes-publicaciones" target="_blank" rel="noopener">Convocatorias</a>
+                    <a href="https://www.gob.pe/institucion/municalca/normas-legales" target="_blank" rel="noopener">Normas legales</a>
+                    <a href="https://www.gob.pe/institucion/municalca/tramites-y-servicios" target="_blank" rel="noopener">Trámites</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="turismo" class="departments-section">
+            <div class="page-shell">
+                <div class="section-heading">
+                    <p class="section-kicker">Turismo en Calca</p>
+                    <h2>Destinos destacados</h2>
+                </div>
+                <div class="department-grid">
+                    <a class="department-card" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">
+                        <img src="assets/tourism/huchuy-qosqo.png" alt="Andenes y paisaje arqueológico de Huchuy Qosqo">
+                        <strong>Huchuy Qosqo</strong>
+                    </a>
+                    <a class="department-card" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">
+                        <img src="assets/tourism/ancasmarka.png" alt="Paisaje arqueológico de Ancasmarka">
+                        <strong>Ancasmarka</strong>
+                    </a>
+                    <a class="department-card" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">
+                        <img src="assets/tourism/urco.png" alt="Construcción arqueológica de Urco">
+                        <strong>Urco</strong>
+                    </a>
+                    <a class="department-card" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">
+                        <img src="assets/tourism/calispuquio.png" alt="Zona arqueológica de Kalispuquio">
+                        <strong>Kalispuquio</strong>
+                    </a>
+                    <a class="department-card" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">
+                        <img src="assets/tourism/machacancha.png" alt="Complejo turístico de Machacancha">
+                        <strong>Machacancha</strong>
+                    </a>
+                    <a class="department-card" href="https://www.gob.pe/municalca" target="_blank" rel="noopener">
+                        <img src="assets/tourism/valle-sagrado.png" alt="Roca ceremonial del Valle Sagrado">
+                        <strong>Valle Sagrado</strong>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="enlaces" class="public-links-section">
+            <div class="page-shell public-links-grid">
+                <div class="section-heading section-heading--compact">
+                    <p class="section-kicker">Plataformas</p>
+                    <h2>Enlaces de interés</h2>
+                </div>
+                <div class="public-links">
+                    <a href="https://www.gob.pe/municalca" target="_blank" rel="noopener">Portal institucional</a>
+                    <a href="https://www.transparencia.gob.pe/enlaces/pte_transparencia_enlaces.aspx?id_entidad=11807" target="_blank" rel="noopener">Portal de Transparencia</a>
+                    <a href="https://www.gob.pe/institucion/municalca/normas-legales" target="_blank" rel="noopener">Normas emitidas</a>
+                    <a href="https://www.gob.pe/institucion/municalca/funcionarios" target="_blank" rel="noopener">Funcionarios</a>
+                    <a href="https://reclamos.servicios.gob.pe/" target="_blank" rel="noopener">Libro de Reclamaciones</a>
+                    <a href="https://www.gob.pe/institucion/municalca/contacto-y-numeros-de-emergencias" target="_blank" rel="noopener">Contacto</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="partners-section" aria-label="Entidades aliadas">
+            <div class="page-shell partner-strip">
+                <span class="partner-logo">Mesa Partes Virtual</span>
+                <span class="partner-logo">Instrumentos de Gestión</span>
+                <span class="partner-logo">Licencias Clase B</span>
+                <span class="partner-logo">Plataforma Gob.pe</span>
+                <span class="partner-logo">Portal de Transparencia</span>
+                <span class="partner-logo">Libro de Reclamaciones</span>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto" class="site-footer">
+        <div class="page-shell footer-grid">
+            <div class="footer-contact">
+                <p>Provincia de Calca - Cusco</p>
+                <a href="tel:944044961">Central Telefónica: 944044961</a>
+                <div class="footer-social">
+                    <a href="https://www.gob.pe/municalca" target="_blank" rel="noopener">Portal oficial</a>
+                    <a href="https://www.transparencia.gob.pe/enlaces/pte_transparencia_enlaces.aspx?id_entidad=11807" target="_blank" rel="noopener">Transparencia</a>
+                    <a href="https://reclamos.servicios.gob.pe/" target="_blank" rel="noopener">Libro de Reclamaciones</a>
+                    <a href="#servicios">Servicios</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h2>Explore</h2>
+                <a href="#institucion">Institución</a>
+                <a href="#servicios">Trámites y Servicios</a>
+                <a href="#noticias">Comunicación</a>
+                <a href="#turismo">Turismo en Calca</a>
+                <a href="#enlaces">Transparencia</a>
+                <a href="https://www.gob.pe/municalca" target="_blank" rel="noopener">Consultas</a>
+            </div>
+            <div class="footer-figure">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Calca_Peru-_avenue_Calca_leading_north_into_the_mountains.jpg/800px-Calca_Peru-_avenue_Calca_leading_north_into_the_mountains.jpg" alt="Calca">
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="page-shell footer-bottom__inner">
+                <span class="brand-mini">Municipalidad Provincial de Calca</span>
+                <p>© Copyright 2026 | <strong>Municipalidad Provincial de Calca</strong>.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

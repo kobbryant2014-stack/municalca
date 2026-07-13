@@ -1,0 +1,50 @@
+{
+  "breakpoints": {
+    "375": {
+      "name": "content-card-media",
+      "viewportWidth": 375,
+      "width": 375,
+      "height": 220,
+      "bones": [
+        [
+          0,
+          0,
+          100,
+          220,
+          8
+        ]
+      ]
+    },
+    "768": {
+      "name": "content-card-media",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 220,
+      "bones": [
+        [
+          0,
+          0,
+          100,
+          220,
+          8
+        ]
+      ]
+    },
+    "1280": {
+      "name": "content-card-media",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 220,
+      "bones": [
+        [
+          0,
+          0,
+          100,
+          220,
+          8
+        ]
+      ]
+    }
+  },
+  "_hash": "12238e9a63187595705f82f23f4880dd"
+}

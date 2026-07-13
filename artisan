@@ -1,0 +1,14 @@
+#!/usr/bin/env php
+<?php
+
+$laravelPath = __DIR__.DIRECTORY_SEPARATOR.'laravel_app';
+$artisanPath = $laravelPath.DIRECTORY_SEPARATOR.'artisan';
+
+if (! is_file($artisanPath)) {
+    fwrite(STDERR, "No se encontro laravel_app/artisan.\n");
+    exit(1);
+}
+
+chdir($laravelPath);
+
+require $artisanPath;

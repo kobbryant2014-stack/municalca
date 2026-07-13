@@ -1,0 +1,753 @@
+﻿:root {
+  --blue: #006DB2;
+  --blue-2: #075184;
+  --blue-3: #e7f4fc;
+  --ink: #101828;
+  --muted: #617085;
+  --line: #e7edf3;
+  --white: #ffffff;
+  --soft: #f5f8fb;
+  --shadow: 0 18px 45px rgba(16, 24, 40, 0.12);
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+.container {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--white);
+  box-shadow: 0 5px 18px rgba(16, 24, 40, 0.08);
+}
+
+.topbar {
+  background: var(--blue);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.topbar__inner,
+.mainnav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.topbar__inner {
+  min-height: 42px;
+}
+
+.topbar__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.topbar a {
+  opacity: 0.96;
+}
+
+.topbar a:hover,
+.navlinks a:hover,
+.text-link:hover,
+.footer a:hover {
+  opacity: 0.72;
+}
+
+.mainnav {
+  background: var(--white);
+}
+
+.mainnav__inner {
+  min-height: 82px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 260px;
+}
+
+.brand__seal {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 900;
+  letter-spacing: 0;
+  border: 4px solid #cce9fa;
+  flex: 0 0 auto;
+}
+
+.brand__text {
+  display: grid;
+  gap: 2px;
+}
+
+.brand__text strong {
+  font-size: 16px;
+  line-height: 1.12;
+  font-weight: 900;
+}
+
+.brand__text small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  color: #24364b;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.nav-cta,
+.button,
+.feature-card a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 13px 20px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 900;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.nav-cta,
+.button--primary {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.nav-cta:hover,
+.button:hover,
+.feature-card a:hover {
+  transform: translateY(-2px);
+}
+
+.hero {
+  position: relative;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__media,
+.hero__shade {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__media {
+  background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Calca_Peru-_avenue_Calca_leading_north_into_the_mountains.jpg/1200px-Calca_Peru-_avenue_Calca_leading_north_into_the_mountains.jpg');
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.02);
+}
+
+.hero__shade {
+  background: linear-gradient(90deg, rgba(0, 45, 77, 0.84) 0%, rgba(0, 75, 122, 0.62) 46%, rgba(0, 109, 178, 0.18) 100%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  color: var(--white);
+  padding: 96px 0 140px;
+  max-width: 1180px;
+}
+
+.eyebrow,
+.section-kicker,
+.intro-card span,
+.feature-card span,
+.news-card__body span {
+  display: inline-block;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.hero .eyebrow {
+  color: #c7ebff;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  max-width: 690px;
+  margin: 0 0 16px;
+  font-size: clamp(46px, 7vw, 92px);
+  line-height: 0.96;
+  font-weight: 900;
+}
+
+.hero p {
+  max-width: 610px;
+  margin: 0 0 32px;
+  font-size: 21px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.button--light {
+  background: var(--white);
+  color: var(--blue-2);
+}
+
+.quick-panel {
+  position: relative;
+  z-index: 3;
+  margin-top: -74px;
+  padding-bottom: 72px;
+}
+
+.quick-panel__grid {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(3, 1fr);
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.intro-card {
+  padding: 34px;
+  background: var(--blue-2);
+  color: var(--white);
+}
+
+.intro-card span {
+  color: #bde8ff;
+  margin-bottom: 10px;
+}
+
+.intro-card h2,
+.section-heading h2,
+.citizen-band h2,
+.feature-card h2,
+.tourism__content h2,
+.contact-band h2,
+.section-title-row h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.06;
+  font-weight: 900;
+}
+
+.intro-card p {
+  margin: 13px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.service-card {
+  padding: 30px 24px;
+  min-height: 216px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  border-right: 1px solid var(--line);
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.service-card:hover {
+  background: var(--blue-3);
+  transform: translateY(-4px);
+}
+
+.service-card__icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--blue-3);
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.service-card strong {
+  color: #132238;
+  font-size: 20px;
+  line-height: 1.12;
+  font-weight: 900;
+}
+
+.service-card small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.citizen-band {
+  background: var(--blue);
+  color: var(--white);
+  padding: 54px 0;
+}
+
+.citizen-band__inner,
+.contact-band__inner,
+.feature-strip__inner,
+.two-column,
+.tourism__inner,
+.section-title-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 42px;
+  align-items: center;
+}
+
+.citizen-band .section-kicker {
+  color: #c7ebff;
+}
+
+.citizen-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.citizen-actions a {
+  display: flex;
+  align-items: center;
+  min-height: 82px;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--white);
+  font-weight: 900;
+}
+
+.section {
+  padding: 88px 0;
+}
+
+.section--muted {
+  background: var(--soft);
+}
+
+.section-heading p,
+.tourism__content p,
+.contact-band p {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.link-tile {
+  display: grid;
+  min-height: 142px;
+  align-content: center;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.link-tile:hover {
+  border-color: #b7dff5;
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.08);
+  transform: translateY(-3px);
+}
+
+.link-tile strong {
+  color: var(--blue-2);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.link-tile span {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.feature-strip {
+  padding: 24px 0 88px;
+}
+
+.feature-strip__inner {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.feature-card {
+  min-height: 330px;
+  padding: 38px;
+  border-radius: var(--radius);
+  color: var(--white);
+  overflow: hidden;
+  position: relative;
+}
+
+.feature-card--blue {
+  background: linear-gradient(135deg, var(--blue), #083e68);
+}
+
+.feature-card--image {
+  background-image: linear-gradient(135deg, rgba(0, 69, 113, 0.88), rgba(0, 109, 178, 0.55)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Pisac%2C_Sacred_Valley%2C_Peru.jpg/1280px-Pisac%2C_Sacred_Valley%2C_Peru.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.feature-card span,
+.feature-card p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.feature-card h2 {
+  max-width: 520px;
+  margin-top: 12px;
+}
+
+.feature-card p {
+  max-width: 500px;
+  margin: 18px 0 28px;
+  font-size: 17px;
+}
+
+.feature-card a {
+  background: var(--white);
+  color: var(--blue-2);
+}
+
+.section-title-row {
+  grid-template-columns: 1fr auto;
+  margin-bottom: 34px;
+}
+
+.text-link {
+  color: var(--blue);
+  font-weight: 900;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.news-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.06);
+}
+
+.news-card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.news-card__body {
+  padding: 25px;
+}
+
+.news-card__body h3 {
+  margin: 10px 0 10px;
+  color: #132238;
+  font-size: 22px;
+  line-height: 1.18;
+  font-weight: 900;
+}
+
+.news-card__body p {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.news-card--solid {
+  min-height: 100%;
+  background: var(--blue-2);
+  color: var(--white);
+}
+
+.news-card--solid .news-card__body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.news-card--solid .news-card__body span,
+.news-card--solid .news-card__body h3,
+.news-card--solid .news-card__body p {
+  color: var(--white);
+}
+
+.tourism__inner {
+  grid-template-columns: 1fr 1fr;
+}
+
+.tourism__image {
+  min-height: 450px;
+  border-radius: var(--radius);
+  background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Pisac%2C_Sacred_Valley%2C_Peru.jpg/1280px-Pisac%2C_Sacred_Valley%2C_Peru.jpg');
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.chips span {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--blue-3);
+  color: var(--blue-2);
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.contact-band {
+  background: #0d2238;
+  color: var(--white);
+  padding: 70px 0;
+}
+
+.contact-band .section-kicker,
+.contact-band p {
+  color: #bfe6fb;
+}
+
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.contact-list a {
+  display: grid;
+  gap: 5px;
+  min-height: 98px;
+  align-content: center;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contact-list strong {
+  color: #bfe6fb;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.contact-list span {
+  color: var(--white);
+  font-weight: 900;
+}
+
+.footer {
+  background: #07192b;
+  color: var(--white);
+  padding: 54px 0 24px;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(2, 1fr);
+  gap: 36px;
+}
+
+.brand--footer .brand__text small,
+.footer a {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.footer h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.footer a {
+  display: block;
+  margin: 9px 0;
+  font-weight: 700;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 42px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 1040px) {
+  .navlinks {
+    display: none;
+  }
+
+  .quick-panel__grid,
+  .news-grid,
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .intro-card {
+    grid-column: 1 / -1;
+  }
+
+  .citizen-band__inner,
+  .two-column,
+  .tourism__inner,
+  .contact-band__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    width: min(100% - 22px, 1180px);
+  }
+
+  .topbar__inner,
+  .mainnav__inner,
+  .topbar__links,
+  .hero__actions,
+  .footer__bottom {
+    align-items: flex-start;
+  }
+
+  .topbar__inner,
+  .mainnav__inner {
+    flex-direction: column;
+    padding: 12px 0;
+  }
+
+  .topbar__links--right,
+  .nav-cta {
+    display: none;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand__text strong {
+    font-size: 14px;
+  }
+
+  .hero {
+    min-height: 560px;
+  }
+
+  .hero__content {
+    padding: 72px 0 124px;
+  }
+
+  .hero p {
+    font-size: 18px;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .quick-panel__grid,
+  .citizen-actions,
+  .link-grid,
+  .feature-strip__inner,
+  .news-grid,
+  .contact-list,
+  .footer__grid,
+  .section-title-row {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    min-height: 172px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .feature-strip {
+    padding-bottom: 64px;
+  }
+
+  .feature-card {
+    min-height: 300px;
+    padding: 28px;
+  }
+
+  .tourism__image {
+    min-height: 320px;
+  }
+}

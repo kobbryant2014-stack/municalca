@@ -1,0 +1,19 @@
+{
+    "name": "Municipalidad Provincial de Calca",
+    "short_name": "Muni Calca",
+    "icons": [
+        {
+            "src": "/muni_calca/assets/brand/favicon-calca-180.png",
+            "sizes": "180x180",
+            "type": "image/png"
+        },
+        {
+            "src": "/muni_calca/assets/brand/favicon-calca-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ],
+    "theme_color": "#25d366",
+    "background_color": "#ffffff",
+    "display": "standalone"
+}
