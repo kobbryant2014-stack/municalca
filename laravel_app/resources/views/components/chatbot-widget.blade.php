@@ -4,17 +4,17 @@
         <strong>Atención ciudadana</strong>
     </button>
 
-    <div class="citizen-chatbot__panel" id="citizenChatbotPanel" hidden>
+    <div class="citizen-chatbot__panel" id="citizenChatbotPanel" role="dialog" aria-modal="false" aria-labelledby="citizenChatbotTitle" hidden>
         <header class="citizen-chatbot__header">
             <div>
                 <span>Asistente municipal</span>
-                <strong>Orientación TUPA</strong>
+                <strong id="citizenChatbotTitle">Orientación TUPA</strong>
             </div>
             <button class="citizen-chatbot__close" type="button" aria-label="Cerrar asistente">×</button>
         </header>
 
         <div class="citizen-chatbot__messages-shell" aria-busy="false">
-            <div class="citizen-chatbot__messages" aria-live="polite"></div>
+            <div class="citizen-chatbot__messages" role="log" aria-live="polite" aria-relevant="additions"></div>
             <div class="citizen-chatbot__loader" data-boneyard-loader="chatbot-messages" hidden aria-hidden="true"></div>
         </div>
 

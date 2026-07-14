@@ -1,6 +1,15 @@
 @extends('layouts.public')
 
 @section('title', 'Municipalidad Provincial de Calca')
+@section('meta_description', 'Portal oficial de la Municipalidad Provincial de Calca: servicios, turismo, noticias, documentos y canales de atención ciudadana.')
+
+@push('head')
+    @php
+        $preloadHero = $settings['hero_image_1'] ?? 'assets/hero/aniversario-calca-201.webp';
+        $preloadHeroUrl = Str::startsWith($preloadHero, ['http://', 'https://']) ? $preloadHero : asset($preloadHero);
+    @endphp
+    <link rel="preload" as="image" href="{{ $preloadHeroUrl }}" fetchpriority="high">
+@endpush
 
 @section('content')
     @php
@@ -8,14 +17,14 @@
         $facebookBaseUrl = 'https://www.facebook.com/profile.php?id='.$facebookPageId;
         $facebookProfileUrl = $facebookBaseUrl.'&locale=es_LA';
         $heroImages = collect([
-            $settings['hero_image_1'] ?? 'assets/hero/aniversario-calca-201.jpg',
-            $settings['hero_image_2'] ?? 'assets/hero/fiestas-patrias-peru.png',
-            $settings['hero_image_3'] ?? 'assets/hero/expo-calca-2026.png',
+            $settings['hero_image_1'] ?? 'assets/hero/aniversario-calca-201.webp',
+            $settings['hero_image_2'] ?? 'assets/hero/fiestas-patrias-peru.webp',
+            $settings['hero_image_3'] ?? 'assets/hero/expo-calca-2026.webp',
             $settings['hero_image'] ?? null,
         ])->filter()->unique()->values();
 
         if ($heroImages->isEmpty()) {
-            $heroImages = collect(['assets/hero/aniversario-calca.png']);
+            $heroImages = collect(['assets/hero/aniversario-calca.webp']);
         }
 
         $facebookPosts = collect($facebookPosts ?? [])->filter(function ($post) {
@@ -80,7 +89,7 @@
         </div>
     </section>
 
-    <section class="section-pad official-channels-section">
+    <section class="section-pad official-channels-section" style="--official-channels-background: url('{{ asset('assets/backgrounds/calca-network.svg') }}')">
         <div class="container">
             <div class="row g-4 align-items-center">
                 <div class="col-lg-5">
@@ -126,7 +135,7 @@
                         <a class="tourism-place-card" href="{{ route('tourism.show', $place) }}" aria-label="Ver destino {{ $place->name }}">
                             <span class="boneyard-media boneyard-media--tourism" data-boneyard-media aria-busy="true">
                                 <span class="boneyard-media__loader" data-boneyard-loader="content-card-media" hidden aria-hidden="true"></span>
-                                <img src="{{ asset($place->main_image_path) }}" alt="{{ $place->name }}" loading="lazy">
+                                <img src="{{ asset($place->main_image_path ?: 'assets/hero/feria-provincial-1.webp') }}" alt="{{ $place->name }}" loading="lazy" decoding="async">
                             </span>
                             <div class="tourism-place-card__overlay">
                                 <h3>{{ $place->name }}</h3>
@@ -168,7 +177,7 @@
                                 @if($imageUrl)
                                     <span class="boneyard-media boneyard-media--article" data-boneyard-media aria-busy="true">
                                         <span class="boneyard-media__loader" data-boneyard-loader="content-card-media" hidden aria-hidden="true"></span>
-                                        <img src="{{ $imageUrl }}" alt="{{ $title }}" loading="lazy">
+                                        <img src="{{ $imageUrl }}" alt="{{ $title }}" loading="lazy" decoding="async">
                                     </span>
                                 @else
                                     <span>Publicación oficial de Facebook</span>

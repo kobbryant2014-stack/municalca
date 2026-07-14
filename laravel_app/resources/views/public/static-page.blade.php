@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', $page['title'].' - Municipalidad Provincial de Calca')
+@section('meta_description', Str::limit(strip_tags($page['summary'] ?? $page['intro'] ?? $page['title']), 155, ''))
 
 @section('content')
     @php

@@ -1,0 +1,48 @@
+<?php
+
+return [
+    'accepted' => 'Debes aceptar :attribute.',
+    'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+    'date' => 'El campo :attribute debe contener una fecha válida.',
+    'dimensions' => 'La imagen de :attribute tiene dimensiones no permitidas.',
+    'email' => 'El campo :attribute debe contener un correo válido.',
+    'exists' => 'El valor seleccionado para :attribute no es válido.',
+    'extensions' => 'El archivo de :attribute debe tener una extensión permitida.',
+    'file' => 'El campo :attribute debe ser un archivo válido.',
+    'image' => 'El campo :attribute debe ser una imagen válida.',
+    'integer' => 'El campo :attribute debe ser un número entero.',
+    'max' => [
+        'array' => 'El campo :attribute no debe tener más de :max elementos.',
+        'file' => 'El archivo de :attribute no debe superar :max kilobytes.',
+        'numeric' => 'El campo :attribute no debe ser mayor que :max.',
+        'string' => 'El campo :attribute no debe superar :max caracteres.',
+    ],
+    'mimes' => 'El archivo de :attribute debe ser de tipo: :values.',
+    'mimetypes' => 'El archivo de :attribute no tiene un tipo MIME permitido.',
+    'min' => [
+        'array' => 'El campo :attribute debe tener al menos :min elementos.',
+        'file' => 'El archivo de :attribute debe pesar al menos :min kilobytes.',
+        'numeric' => 'El campo :attribute debe ser al menos :min.',
+        'string' => 'El campo :attribute debe tener al menos :min caracteres.',
+    ],
+    'prohibited' => 'El campo :attribute no está permitido.',
+    'regex' => 'El formato del campo :attribute no es válido.',
+    'required' => 'El campo :attribute es obligatorio.',
+    'string' => 'El campo :attribute debe ser texto.',
+    'unique' => 'El valor de :attribute ya está registrado.',
+    'url' => 'El campo :attribute debe contener una dirección web válida.',
+
+    'attributes' => [
+        'name' => 'nombre',
+        'email' => 'correo',
+        'phone' => 'teléfono',
+        'subject' => 'asunto',
+        'message' => 'mensaje',
+        'password' => 'contraseña',
+        'privacy_accepted' => 'la política de privacidad',
+        'q' => 'palabra clave',
+        'type' => 'tipo',
+        'year' => 'año',
+        'category' => 'categoría',
+    ],
+];

@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Comunicados')
+@section('meta_description', 'Comunicados y avisos oficiales publicados por la Municipalidad Provincial de Calca.')
 
 @section('content')
     <section class="page-title"><div class="container"><p class="section-kicker">Información oficial</p><h1 class="display-5 fw-bold">Comunicados</h1></div></section>

@@ -1,6 +1,8 @@
 @extends('layouts.public')
 
 @section('title', $place->name.' - Turismo en Calca')
+@section('meta_description', Str::limit(strip_tags($place->description), 155, ''))
+@section('meta_image', asset($place->main_image_path ?: 'assets/hero/feria-provincial-1.webp'))
 
 @section('content')
     @php
@@ -65,7 +67,7 @@
     </section>
     <section class="section-pad">
         <div class="container">
-            <img class="img-fluid rounded shadow mb-4" src="{{ asset($place->main_image_path) }}" alt="{{ $place->name }}">
+            <img class="img-fluid rounded shadow mb-4" src="{{ asset($place->main_image_path ?: 'assets/hero/feria-provincial-1.webp') }}" alt="{{ $place->name }}" fetchpriority="high" decoding="async">
             <div class="row g-4">
                 <div class="col-lg-8">
                     <div class="tourism-detail-content">
@@ -116,7 +118,7 @@
             <div class="row g-3">
                 @foreach($place->gallery as $image)
                     <div class="col-md-4">
-                        <img class="img-fluid rounded" src="{{ asset($image->image_path) }}" alt="{{ $image->caption ?? $place->name }}">
+                        <img class="img-fluid rounded" src="{{ asset($image->image_path) }}" alt="{{ $image->caption ?? $place->name }}" loading="lazy" decoding="async">
                     </div>
                 @endforeach
             </div>

@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Turismo en Calca')
+@section('meta_description', 'Atractivos turísticos, patrimonio, naturaleza y rutas culturales de la provincia de Calca.')
 
 @section('content')
     <section class="page-title">
@@ -18,7 +19,7 @@
                         <a class="card card-soft h-100 text-dark" href="{{ route('tourism.show', $place) }}">
                             <span class="boneyard-media boneyard-media--object-cover" data-boneyard-media aria-busy="true">
                                 <span class="boneyard-media__loader" data-boneyard-loader="content-card-media" hidden aria-hidden="true"></span>
-                                <img class="object-cover" src="{{ asset($place->main_image_path) }}" alt="{{ $place->name }}" loading="lazy">
+                                <img class="object-cover" src="{{ asset($place->main_image_path ?: 'assets/hero/feria-provincial-1.webp') }}" alt="{{ $place->name }}" loading="lazy" decoding="async">
                             </span>
                             <div class="card-body">
                                 <h2 class="h4">{{ $place->name }}</h2>

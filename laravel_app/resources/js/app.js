@@ -57,6 +57,35 @@ navDropdowns.forEach((dropdown) => {
 
 desktopNav.addEventListener('change', closeAllDropdowns);
 
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        closeAllDropdowns();
+    }
+});
+
+document.querySelectorAll('form[data-submit-lock]').forEach((form) => {
+    form.addEventListener('submit', () => {
+        const button = form.querySelector('button[type="submit"]');
+
+        if (!button || button.disabled) {
+            return;
+        }
+
+        button.dataset.originalLabel = button.textContent;
+        button.textContent = button.dataset.submitLabel || 'Procesando...';
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+    });
+});
+
+window.addEventListener('pageshow', () => {
+    document.querySelectorAll('form[data-submit-lock] button[data-original-label]').forEach((button) => {
+        button.textContent = button.dataset.originalLabel;
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+    });
+});
+
 const chatbotRoot = document.querySelector('.citizen-chatbot');
 
 if (chatbotRoot) {
@@ -69,17 +98,33 @@ if (chatbotRoot) {
     const input = chatbotRoot.querySelector('.citizen-chatbot__input');
     const endpoint = chatbotRoot.dataset.chatbotUrl;
     const sessionKey = 'calca_chatbot_session';
-    let conversationId = Number(localStorage.getItem('calca_chatbot_conversation') || 0) || null;
+    const storage = {
+        get(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch {
+                return null;
+            }
+        },
+        set(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch {
+                // The assistant still works when browser storage is unavailable.
+            }
+        },
+    };
+    let conversationId = Number(storage.get('calca_chatbot_conversation') || 0) || null;
 
     const sessionId = (() => {
-        const existing = localStorage.getItem(sessionKey);
+        const existing = storage.get(sessionKey);
 
         if (existing) {
             return existing;
         }
 
         const created = `web-${crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`}`;
-        localStorage.setItem(sessionKey, created);
+        storage.set(sessionKey, created);
 
         return created;
     })();
@@ -145,6 +190,9 @@ if (chatbotRoot) {
     const setLoading = (loading) => {
         form.querySelector('button').disabled = loading;
         input.disabled = loading;
+        chatbotRoot.querySelectorAll('.citizen-chatbot__actions button').forEach((button) => {
+            button.disabled = loading;
+        });
         chatbotRoot.classList.toggle('citizen-chatbot--loading', loading);
         messagesShell?.setAttribute('aria-busy', loading ? 'true' : 'false');
         window.CalcaBoneyard?.setLoading('chatbot-messages', loading, chatbotRoot);
@@ -173,12 +221,15 @@ if (chatbotRoot) {
 
             if (data.conversation_id) {
                 conversationId = data.conversation_id;
-                localStorage.setItem('calca_chatbot_conversation', String(conversationId));
+                storage.set('calca_chatbot_conversation', String(conversationId));
             }
 
             addMessage('bot', data.message, data);
         } catch (error) {
-            addMessage('bot', 'No pude procesar la consulta. Intenta nuevamente o comunícate con Mesa de Partes.');
+            const message = navigator.onLine
+                ? 'No pude procesar la consulta. Intenta nuevamente o comunícate con Mesa de Partes.'
+                : 'Parece que no tienes conexión. Revisa tu acceso a internet e intenta nuevamente.';
+            addMessage('bot', message);
         } finally {
             setLoading(false);
             input.focus();
@@ -218,6 +269,13 @@ if (chatbotRoot) {
     });
 
     closeButton.addEventListener('click', closeChatbot);
+
+    panel.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeChatbot();
+            launcher.focus();
+        }
+    });
 
     form.addEventListener('submit', (event) => {
         event.preventDefault();

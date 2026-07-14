@@ -1,10 +1,15 @@
 .env
 .env.*
 !.env.example
+!laravel_app/.env.production.example
 storage/logs/*.log
 cache/cpanel_deploy_build/
 cache/*.zip
+cache/*.json
 *.log
+*.bak
+*.zip
+*.tar.gz
 vendor/
 node_modules/
 public/build/
@@ -14,3 +19,4 @@ laravel_app/node_modules/
 laravel_app/public/build/
 laravel_app/public/hot
 laravel_app/storage/logs/*.log
+laravel_app/storage/app/backups/

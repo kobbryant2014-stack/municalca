@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Transparencia')
+@section('meta_description', 'Enlaces de transparencia, acceso a la información y documentos oficiales de la Municipalidad Provincial de Calca.')
 
 @section('content')
     <section class="page-title"><div class="container"><p class="section-kicker">Gobierno abierto</p><h1 class="display-5 fw-bold">Transparencia</h1></div></section>

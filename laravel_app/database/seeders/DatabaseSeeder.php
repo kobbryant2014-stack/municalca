@@ -57,10 +57,10 @@ class DatabaseSeeder extends Seeder
         $settings = [
             'hero_title' => 'Municipalidad Provincial de Calca',
             'hero_subtitle' => 'Gobierno local al servicio del ciudadano, la transparencia y el desarrollo sostenible del Valle Sagrado.',
-            'hero_image' => 'assets/hero/aniversario-calca-201.jpg',
-            'hero_image_1' => 'assets/hero/aniversario-calca-201.jpg',
-            'hero_image_2' => 'assets/hero/fiestas-patrias-peru.png',
-            'hero_image_3' => 'assets/hero/expo-calca-2026.png',
+            'hero_image' => 'assets/hero/aniversario-calca-201.webp',
+            'hero_image_1' => 'assets/hero/aniversario-calca-201.webp',
+            'hero_image_2' => 'assets/hero/fiestas-patrias-peru.webp',
+            'hero_image_3' => 'assets/hero/expo-calca-2026.webp',
             'institutional_summary' => 'La Municipalidad Provincial de Calca impulsa una gestión moderna, cercana y transparente, orientada a mejorar los servicios públicos, fortalecer la identidad cultural y promover el desarrollo económico local.',
             'tourism_summary' => 'Calca ofrece paisajes andinos, centros arqueológicos, rutas culturales y experiencias vivas del Valle Sagrado de los Incas.',
         ];
@@ -275,12 +275,12 @@ El Valle Sagrado puede recorrerse en uno o varios dias. Calca es una buena base 
 TEXT;
 
         $places = [
-            ['Huchuy Qosqo', 'huchuy-qosqo.png', $huchuyQosqoDescription, 'Valle Sagrado, provincia de Calca'],
-            ['Ankasmarka', 'ankasmarka.png', $ankasmarkaDescription, 'Distrito de Calca'],
-            ['Urco', 'urco.png', $urcoDescription, 'Valle de Calca'],
-            ['Kalispuquio', 'calispuquio.png', $kalispuquioDescription, 'Provincia de Calca'],
-            ['Machacancha', 'machacancha.png', $machacanchaDescription, 'Machacancha, Calca'],
-            ['Valle Sagrado', 'valle-sagrado.png', $valleSagradoDescription, 'Valle Sagrado de los Incas'],
+            ['Huchuy Qosqo', 'huchuy-qosqo.webp', $huchuyQosqoDescription, 'Valle Sagrado, provincia de Calca'],
+            ['Ankasmarka', 'ankasmarka.webp', $ankasmarkaDescription, 'Distrito de Calca'],
+            ['Urco', 'urco.webp', $urcoDescription, 'Valle de Calca'],
+            ['Kalispuquio', 'calispuquio.webp', $kalispuquioDescription, 'Provincia de Calca'],
+            ['Machacancha', 'machacancha.webp', $machacanchaDescription, 'Machacancha, Calca'],
+            ['Valle Sagrado', 'valle-sagrado.webp', $valleSagradoDescription, 'Valle Sagrado de los Incas'],
         ];
 
         foreach ($places as $index => [$name, $image, $description, $location]) {
@@ -338,7 +338,7 @@ TEXT;
         foreach ($news as $item) {
             News::updateOrCreate(
                 ['slug' => Str::slug($item[0])],
-                ['title' => $item[0], 'category' => 'Institucional', 'excerpt' => $item[1], 'body' => $item[2], 'image_path' => 'assets/hero/feria-provincial-2.jpg', 'is_published' => true, 'published_at' => now()]
+                ['title' => $item[0], 'category' => 'Institucional', 'excerpt' => $item[1], 'body' => $item[2], 'image_path' => 'assets/hero/feria-provincial-2.webp', 'is_published' => true, 'published_at' => now()]
             );
         }
 

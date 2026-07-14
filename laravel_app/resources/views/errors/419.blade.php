@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', 'Sesión expirada')
+@section('code', '419')
+@section('heading', 'Tu sesión ha expirado')
+@section('message', 'Actualiza la página y vuelve a enviar la información. Esta protección evita solicitudes no autorizadas.')

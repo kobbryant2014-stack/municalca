@@ -1,11 +1,63 @@
+@php
+    $metaTitle = trim($__env->yieldContent('title', 'Municipalidad Provincial de Calca'));
+    $metaDescription = trim($__env->yieldContent(
+        'meta_description',
+        'Información oficial de '.$metaTitle.'. Servicios, noticias, documentos y canales de atención de la Municipalidad Provincial de Calca.'
+    ));
+    $canonicalUrl = trim($__env->yieldContent('canonical')) ?: request()->fullUrlWithoutQuery([
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid',
+    ]);
+    $metaImage = trim($__env->yieldContent('meta_image')) ?: asset('assets/brand/escudo-calca.webp');
+    $metaRobots = trim($__env->yieldContent('robots', 'index,follow,max-image-preview:large'));
+    $cspNonce = request()->attributes->get('csp_nonce');
+    $structuredData = [
+        '@context' => 'https://schema.org',
+        '@type' => 'GovernmentOrganization',
+        'name' => 'Municipalidad Provincial de Calca',
+        'url' => route('home'),
+        'logo' => asset('assets/brand/escudo-calca.webp'),
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => 'Plaza de Armas S/N',
+            'addressLocality' => 'Calca',
+            'addressRegion' => 'Cusco',
+            'addressCountry' => 'PE',
+        ],
+        'contactPoint' => [
+            '@type' => 'ContactPoint',
+            'telephone' => '+51 944 044 961',
+            'contactType' => 'Atención ciudadana',
+            'availableLanguage' => 'Spanish',
+        ],
+        'sameAs' => [
+            'https://www.gob.pe/municalca',
+            'https://www.facebook.com/profile.php?id=100352439267767',
+            'https://www.instagram.com/municipalidadprovincialdecalca/',
+        ],
+    ];
+@endphp
 <!doctype html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Municipalidad Provincial de Calca')</title>
-    <meta name="description" content="Portal institucional de la Municipalidad Provincial de Calca, Cusco, Perú.">
+    <title>{{ $metaTitle }}</title>
+    <meta name="description" content="{{ Str::limit($metaDescription, 160, '') }}">
+    <meta name="robots" content="{{ $metaRobots }}">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
+    <link rel="sitemap" type="application/xml" href="{{ route('sitemap') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_PE">
+    <meta property="og:site_name" content="Municipalidad Provincial de Calca">
+    <meta property="og:title" content="{{ $metaTitle }}">
+    <meta property="og:description" content="{{ Str::limit($metaDescription, 200, '') }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:image" content="{{ $metaImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $metaTitle }}">
+    <meta name="twitter:description" content="{{ Str::limit($metaDescription, 200, '') }}">
+    <meta name="twitter:image" content="{{ $metaImage }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}?v=5" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/brand/favicon-calca-32.png') }}?v=5">
     <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('favicon.png') }}?v=5">
@@ -15,9 +67,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    @stack('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script type="application/ld+json" nonce="{{ $cspNonce }}">{!! json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
     @php
         $pageGroups = collect(config('calca_pages.institution_groups'))->keyBy('title');
         $institutionDropdownGroups = collect([
@@ -39,13 +94,13 @@
             </span>
             <div class="topbar__links" aria-label="Accesos institucionales">
                 <a href="https://www.gob.pe/municalca" target="_blank" rel="noopener" aria-label="Gob.pe Calca">
-                    <img src="{{ asset('assets/institutional-links/gobpe.png') }}" alt="Plataforma Gob.pe">
+                    <img src="{{ asset('assets/institutional-links/gobpe.webp') }}" alt="Plataforma Gob.pe" width="900" height="157" decoding="async">
                 </a>
                 <a href="https://www.transparencia.gob.pe/enlaces/pte_transparencia_enlaces.aspx?id_entidad=11807" target="_blank" rel="noopener" aria-label="Portal de Transparencia">
-                    <img src="{{ asset('assets/institutional-links/portal-transparencia.png') }}" alt="Portal de Transparencia">
+                    <img src="{{ asset('assets/institutional-links/portal-transparencia.webp') }}" alt="Portal de Transparencia" width="900" height="124" decoding="async">
                 </a>
                 <a href="https://reclamos.servicios.gob.pe/" target="_blank" rel="noopener" aria-label="Libro de reclamaciones digital">
-                    <img src="{{ asset('assets/institutional-links/libro-reclamaciones.png') }}" alt="Libro de reclamaciones digital">
+                    <img src="{{ asset('assets/institutional-links/libro-reclamaciones.webp') }}" alt="Libro de reclamaciones digital" width="900" height="169" decoding="async">
                 </a>
             </div>
         </div>
@@ -53,7 +108,7 @@
     <nav class="navbar navbar-expand-lg bg-white sticky-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-3" href="{{ route('home') }}">
-                <img class="brand-logo" src="{{ asset('assets/brand/escudo-calca.png') }}" alt="Escudo de Calca">
+                <img class="brand-logo" src="{{ asset('assets/brand/escudo-calca.webp') }}" alt="Escudo de Calca" width="640" height="596" decoding="async">
                 <span class="brand-copy">
                     <span class="brand-title d-block">Municipalidad Provincial de</span>
                     <span class="brand-subtitle d-block">
@@ -73,7 +128,7 @@
                     </span>
                 </span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú principal">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div id="mainNav" class="collapse navbar-collapse">
@@ -124,19 +179,19 @@
         </div>
     </nav>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         @yield('content')
     </main>
 
     <footer class="site-footer">
         @php
             $partnerLogos = [
-                ['name' => 'PromPeru', 'slug' => 'promperu', 'url' => 'https://www.gob.pe/promperu', 'image' => 'assets/partners/promperu.png'],
-                ['name' => 'OSCE', 'slug' => 'osce', 'url' => 'https://www.gob.pe/osce', 'image' => 'assets/partners/osce.png'],
-                ['name' => 'Gobierno del Peru', 'slug' => 'gobierno', 'url' => 'https://www.gob.pe/', 'image' => 'assets/partners/gobierno-peru.png'],
-                ['name' => 'SUNAT', 'slug' => 'sunat', 'url' => 'https://www.sunat.gob.pe/', 'image' => 'assets/partners/sunat.png'],
-                ['name' => 'Emsapa Calca', 'slug' => 'emsapa', 'url' => 'https://www.facebook.com/sa.emsapacalca/', 'image' => 'assets/partners/emsapa-calca.png'],
-                ['name' => 'Banco de la Nacion', 'slug' => 'banco', 'url' => 'https://www.bn.com.pe/', 'image' => 'assets/partners/banco-nacion.png'],
+                ['name' => 'PromPeru', 'slug' => 'promperu', 'url' => 'https://www.gob.pe/promperu', 'image' => 'assets/partners/promperu.webp'],
+                ['name' => 'OSCE', 'slug' => 'osce', 'url' => 'https://www.gob.pe/osce', 'image' => 'assets/partners/osce.webp'],
+                ['name' => 'Gobierno del Peru', 'slug' => 'gobierno', 'url' => 'https://www.gob.pe/', 'image' => 'assets/partners/gobierno-peru.webp'],
+                ['name' => 'SUNAT', 'slug' => 'sunat', 'url' => 'https://www.sunat.gob.pe/', 'image' => 'assets/partners/sunat.webp'],
+                ['name' => 'Emsapa Calca', 'slug' => 'emsapa', 'url' => 'https://www.facebook.com/sa.emsapacalca/', 'image' => 'assets/partners/emsapa-calca.webp'],
+                ['name' => 'Banco de la Nacion', 'slug' => 'banco', 'url' => 'https://www.bn.com.pe/', 'image' => 'assets/partners/banco-nacion.webp'],
             ];
         @endphp
 
@@ -171,7 +226,7 @@
                 <div class="row g-5">
                     <div class="col-lg-4">
                         <div class="footer-brand">
-                            <img src="{{ asset('assets/brand/escudo-calca.png') }}" alt="Escudo de Calca">
+                            <img src="{{ asset('assets/brand/escudo-calca.webp') }}" alt="Escudo de Calca" width="640" height="596" loading="lazy" decoding="async">
                             <div>
                                 <strong>Municipalidad Provincial</strong>
                                 <span>de Calca</span>
@@ -195,6 +250,7 @@
                             <li><a href="{{ route('static.page', ['staticPage' => 'alcalde-de-calca']) }}">Alcaldía</a></li>
                             <li><a href="{{ route('static.page', ['staticPage' => 'directorio-de-funcionarios']) }}">Directorio</a></li>
                             <li><a href="{{ route('static.page', ['staticPage' => 'secretaria-general']) }}">Secretaría</a></li>
+                            <li><a href="{{ route('privacy') }}">Política de privacidad</a></li>
                         </ul>
                     </div>
 
@@ -212,8 +268,8 @@
                         <h2>Canales de atención</h2>
                         <ul class="footer-list footer-list--phones mb-4">
                             <li><strong>Denuncias ambientales:</strong> <a class="footer-whatsapp-link" href="https://wa.me/51991320821" target="_blank" rel="noopener">51 991 320 821</a></li>
-                            <li><strong>Central Telefónica:</strong> <a class="footer-whatsapp-link" href="https://wa.me/51944044961" target="_blank" rel="noopener">944044961</a></li>
-                            <li><strong>Denuncia ambiental:</strong> <a class="footer-whatsapp-link" href="https://wa.me/51991320821" target="_blank" rel="noopener">991320821</a></li>
+                            <li><strong>Central Telefónica:</strong> <a class="footer-phone-link" href="tel:+51944044961">944044961</a></li>
+                            <li><strong>Denuncia ambiental:</strong> <a class="footer-phone-link" href="tel:+51991320821">991320821</a></li>
                         </ul>
                         <h2>Síguenos en:</h2>
                         <div class="footer-social">

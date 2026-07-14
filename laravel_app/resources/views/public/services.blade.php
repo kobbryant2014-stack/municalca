@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Servicios municipales en Gob.pe')
+@section('meta_description', 'Accesos oficiales a trámites, servicios y canales digitales de la Municipalidad Provincial de Calca.')
 
 @section('content')
     @php

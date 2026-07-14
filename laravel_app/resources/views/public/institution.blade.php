@@ -1,6 +1,8 @@
 @extends('layouts.public')
 
-@section('title', 'Institucion - Municipalidad Provincial de Calca')
+@section('title', 'Institución - Municipalidad Provincial de Calca')
+@section('meta_description', 'Información institucional, autoridades, organización, gerencias y gobierno digital de la Municipalidad Provincial de Calca.')
+@section('canonical', route('institution'))
 
 @section('content')
     <section class="page-title">

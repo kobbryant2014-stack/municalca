@@ -14,9 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class ChatbotRoutingService
 {
-    public function __construct(private readonly TupaServiceSearchService $searchService)
-    {
-    }
+    public function __construct(private readonly TupaServiceSearchService $searchService) {}
 
     public function respond(array $payload, Request $request): ChatbotResponse
     {
@@ -285,7 +283,7 @@ class ChatbotRoutingService
         $mesaDePartes = $this->mesaDePartesOffice();
 
         return new ChatbotResponse(
-            message: "No encontré un trámite exacto con ese nombre. Puedo derivarte a Mesa de Partes o ayudarte a buscar por oficina.",
+            message: 'No encontré un trámite exacto con ese nombre. Puedo derivarte a Mesa de Partes o ayudarte a buscar por oficina.',
             office: $mesaDePartes ? $this->searchService->summarizeOffice($mesaDePartes) : null,
             actionButtons: array_values(array_filter([
                 $mesaDePartes ? [
@@ -335,14 +333,18 @@ class ChatbotRoutingService
     {
         $serviceId = Arr::get($payload, 'service_id');
 
-        return $serviceId ? TupaService::with(['publicOffice', 'requirements', 'fees'])->find($serviceId) : null;
+        return $serviceId
+            ? TupaService::with(['publicOffice', 'requirements', 'fees'])->where('status', 'active')->find($serviceId)
+            : null;
     }
 
     private function officeFromPayload(array $payload): ?PublicOffice
     {
         $officeId = Arr::get($payload, 'office_id');
 
-        return $officeId ? PublicOffice::find($officeId) : null;
+        return $officeId
+            ? PublicOffice::where('is_active', true)->where('public_attention', true)->find($officeId)
+            : null;
     }
 
     private function mesaDePartesOffice(): ?PublicOffice

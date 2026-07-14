@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', 'Demasiadas solicitudes')
+@section('code', '429')
+@section('heading', 'Espera un momento')
+@section('message', 'Se recibieron demasiadas solicitudes en poco tiempo. Intenta nuevamente dentro de unos minutos.')

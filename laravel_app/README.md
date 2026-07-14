@@ -1,10 +1,10 @@
 # Municipalidad Provincial de Calca
 
-Portal institucional desarrollado con Laravel, MySQL/MariaDB, Blade y Bootstrap 5.
+Portal institucional desarrollado con Laravel, MySQL/MariaDB, Blade y Bootstrap 5. La documentación operativa principal está en [`../README.md`](../README.md), [`../SECURITY.md`](../SECURITY.md) y [`../DEPLOYMENT.md`](../DEPLOYMENT.md).
 
 ## Requisitos
 
-- PHP 8.3 o superior recomendado. El proyecto fue generado con Laravel 12, compatible con PHP 8.2+ y listo para ejecutar en PHP 8.3.
+- PHP 8.2 o superior; PHP 8.3 es recomendado para producción.
 - Composer.
 - Node.js y npm.
 - MySQL o MariaDB.

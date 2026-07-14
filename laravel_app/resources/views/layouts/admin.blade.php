@@ -3,13 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="robots" content="noindex,nofollow,noarchive">
     <title>@yield('title', 'Panel administrativo')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-light">
+    <a class="skip-link" href="#admin-main-content">Saltar al contenido principal</a>
     <div class="container-fluid">
         <div class="row">
-            <aside class="col-lg-3 col-xl-2 admin-sidebar p-3">
+            <aside class="col-lg-3 col-xl-2 admin-sidebar p-3" aria-label="Navegación administrativa">
                 <h1 class="h5 text-white mb-4">MPC Calca</h1>
                 @php
                     $modules = [
@@ -37,9 +40,9 @@
                     <button class="btn btn-sm btn-outline-light w-100">Cerrar sesión</button>
                 </form>
             </aside>
-            <main class="col-lg-9 col-xl-10 p-4">
+            <main id="admin-main-content" class="col-lg-9 col-xl-10 p-4" tabindex="-1">
                 @if(session('status'))
-                    <div class="alert alert-success">{{ session('status') }}</div>
+                    <div class="alert alert-success" role="status" aria-live="polite">{{ session('status') }}</div>
                 @endif
                 @yield('content')
             </main>

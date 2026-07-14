@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
 use App\Services\FacebookFeedService;
 use App\Support\TokenMasker;
+use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
@@ -164,3 +164,5 @@ Artisan::command('facebook:diagnose {limit=3}', function (FacebookFeedService $s
 })->purpose('Diagnose Facebook Graph API configuration without exposing the token');
 
 Schedule::command('facebook:refresh-cache 3')->everyTenMinutes();
+Schedule::command('system:prune')->dailyAt('02:15')->withoutOverlapping();
+Schedule::command('system:health --quiet')->everyFiveMinutes()->withoutOverlapping();

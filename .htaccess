@@ -6,7 +6,7 @@ DirectoryIndex index.php
     RewriteRule ^index\.html$ index.php [L]
 
     RewriteRule ^(build|assets|storage)/(.*)$ laravel_app/public/$1/$2 [L]
-    RewriteRule ^(favicon\.ico|robots\.txt)$ laravel_app/public/$1 [L]
+    RewriteRule ^(favicon\.ico|favicon\.png|apple-touch-icon\.png|site\.webmanifest)$ laravel_app/public/$1 [L]
 
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d

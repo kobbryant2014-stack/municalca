@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', $office->name)
+@section('meta_description', Str::limit(strip_tags($office->description ?: $office->functions), 155, ''))
 
 @section('content')
     <section class="page-title"><div class="container"><p class="section-kicker">Gerencia u oficina</p><h1 class="display-5 fw-bold">{{ $office->name }}</h1></div></section>

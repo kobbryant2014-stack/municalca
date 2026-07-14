@@ -24,10 +24,13 @@ Route::get('/transparencia', [PublicController::class, 'transparency'])->name('t
 Route::get('/servicios', [PublicController::class, 'services'])->name('services');
 Route::get('/contacto', [PublicController::class, 'contact'])->name('contact');
 Route::post('/contacto', [PublicController::class, 'sendContact'])
-    ->middleware('throttle:5,1')
+    ->middleware('throttle:contact')
     ->name('contact.send');
+Route::get('/politica-de-privacidad', [PublicController::class, 'privacy'])->name('privacy');
+Route::get('/sitemap.xml', [PublicController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [PublicController::class, 'robots'])->name('robots');
 Route::post('/atencion-ciudadana/chatbot', CitizenChatbotController::class)
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:chatbot')
     ->name('citizen.chatbot.message');
 
 $staticPageSlugs = array_keys(config('calca_pages.pages'));
@@ -40,7 +43,7 @@ Route::get('/{staticPage}', [PublicController::class, 'staticPage'])
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:login')
         ->name('login.post');
 });
 

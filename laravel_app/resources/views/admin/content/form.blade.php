@@ -17,7 +17,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ $item->exists ? route('admin.content.update', [$module, $item->id]) : route('admin.content.store', $module) }}" enctype="multipart/form-data" class="card card-soft">
+    <form method="POST" action="{{ $item->exists ? route('admin.content.update', [$module, $item->id]) : route('admin.content.store', $module) }}" enctype="multipart/form-data" class="card card-soft" data-submit-lock>
         @csrf
         @if($item->exists)
             @method('PUT')
@@ -29,6 +29,7 @@
                     @php
                         $type = $meta['type'] ?? 'text';
                         $value = old($field, data_get($item, $field));
+                        $isRequired = in_array('required', $meta['rules'], true) && ! ($item->exists && $type === 'file');
                     @endphp
 
                     <div class="{{ in_array($type, ['textarea', 'file'], true) ? 'col-12' : 'col-md-6' }}">
@@ -41,12 +42,12 @@
                             <label for="{{ $field }}" class="form-label fw-semibold">{{ $meta['label'] }}</label>
 
                             @if($type === 'textarea')
-                                <textarea name="{{ $field }}" id="{{ $field }}" rows="6" class="form-control @error($field) is-invalid @enderror">{{ $value }}</textarea>
+                                <textarea name="{{ $field }}" id="{{ $field }}" rows="6" class="form-control @error($field) is-invalid @enderror" @required($isRequired)>{{ $value }}</textarea>
                             @elseif($type === 'select')
                                 @php
                                     $options = ($meta['options'])::query()->orderBy('name')->get();
                                 @endphp
-                                <select name="{{ $field }}" id="{{ $field }}" class="form-select @error($field) is-invalid @enderror">
+                                <select name="{{ $field }}" id="{{ $field }}" class="form-select @error($field) is-invalid @enderror" @required($isRequired)>
                                     @if($meta['nullable'] ?? false)
                                         <option value="">Sin seleccionar</option>
                                     @endif
@@ -55,9 +56,9 @@
                                     @endforeach
                                 </select>
                             @elseif($type === 'datetime')
-                                <input type="datetime-local" name="{{ $field }}" id="{{ $field }}" value="{{ old($field, optional(data_get($item, $field))->format('Y-m-d\TH:i')) }}" class="form-control @error($field) is-invalid @enderror">
+                                <input type="datetime-local" name="{{ $field }}" id="{{ $field }}" value="{{ old($field, optional(data_get($item, $field))->format('Y-m-d\TH:i')) }}" class="form-control @error($field) is-invalid @enderror" @required($isRequired)>
                             @elseif($type === 'number')
-                                <input type="number" name="{{ $field }}" id="{{ $field }}" value="{{ $value }}" class="form-control @error($field) is-invalid @enderror">
+                                <input type="number" name="{{ $field }}" id="{{ $field }}" value="{{ $value }}" class="form-control @error($field) is-invalid @enderror" @required($isRequired)>
                             @elseif($type === 'file')
                                 @php
                                     $storedField = $meta['store_as'] ?? $field;
@@ -70,14 +71,14 @@
                                             : asset('storage/'.$currentFile);
                                     }
                                 @endphp
-                                <input type="file" name="{{ $field }}" id="{{ $field }}" class="form-control @error($field) is-invalid @enderror">
+                                <input type="file" name="{{ $field }}" id="{{ $field }}" class="form-control @error($field) is-invalid @enderror" @if($meta['accept'] ?? null) accept="{{ $meta['accept'] }}" @endif @required($isRequired)>
                                 @if($currentUrl)
                                     <div class="mt-2 small">
                                         Archivo actual: <a href="{{ $currentUrl }}" target="_blank" rel="noopener">ver archivo</a>
                                     </div>
                                 @endif
                             @else
-                                <input type="{{ $type }}" name="{{ $field }}" id="{{ $field }}" value="{{ $value }}" class="form-control @error($field) is-invalid @enderror">
+                                <input type="{{ $type }}" name="{{ $field }}" id="{{ $field }}" value="{{ $value }}" class="form-control @error($field) is-invalid @enderror" @required($isRequired)>
                             @endif
 
                             @error($field)
@@ -91,7 +92,7 @@
 
         <div class="card-footer bg-white d-flex justify-content-end gap-2">
             <a class="btn btn-outline-secondary" href="{{ route('admin.content.index', $module) }}">Cancelar</a>
-            <button class="btn btn-calca">Guardar</button>
+            <button class="btn btn-calca" type="submit" data-submit-label="Guardando...">Guardar</button>
         </div>
     </form>
 @endsection

@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Gerencias y oficinas')
+@section('meta_description', 'Directorio de gerencias y oficinas de la Municipalidad Provincial de Calca.')
 
 @section('content')
     <section class="page-title"><div class="container"><p class="section-kicker">Organización</p><h1 class="display-5 fw-bold">Gerencias y oficinas</h1></div></section>

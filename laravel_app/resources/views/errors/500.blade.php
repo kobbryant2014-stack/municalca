@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', 'Error del servicio')
+@section('code', '500')
+@section('heading', 'No pudimos completar la solicitud')
+@section('message', 'El equipo técnico puede revisar el incidente sin que se exponga información interna. Intenta nuevamente más tarde.')

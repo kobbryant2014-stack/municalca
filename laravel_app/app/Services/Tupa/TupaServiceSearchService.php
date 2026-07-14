@@ -69,10 +69,28 @@ class TupaServiceSearchService
     {
         $normalizedQuery = $this->normalize($query);
         $queryWords = $this->words($normalizedQuery);
+        $candidateTerms = collect([$normalizedQuery, ...$queryWords])
+            ->filter(fn (string $term) => mb_strlen($term) >= 3)
+            ->unique()
+            ->take(8)
+            ->values();
 
         return TupaService::query()
             ->with('publicOffice')
             ->where('status', 'active')
+            ->when($candidateTerms->isNotEmpty(), function ($query) use ($candidateTerms) {
+                $query->where(function ($candidateQuery) use ($candidateTerms) {
+                    foreach ($candidateTerms as $term) {
+                        $pattern = '%'.addcslashes($term, '%_\\').'%';
+                        $candidateQuery
+                            ->orWhere('name', 'like', $pattern)
+                            ->orWhere('summary', 'like', $pattern)
+                            ->orWhere('keywords', 'like', $pattern)
+                            ->orWhere('responsible_office', 'like', $pattern);
+                    }
+                });
+            })
+            ->limit(100)
             ->get()
             ->map(function (TupaService $service) use ($normalizedQuery, $queryWords) {
                 $serviceName = $this->normalize($service->name);
